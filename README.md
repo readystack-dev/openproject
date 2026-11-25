@@ -5,7 +5,35 @@ The offline build kit for the Docker image `readystack/openproject:v17.9.8-CE-ub
 - Release: [v17.9.8-CE-ubuntu24.04-r2](https://github.com/readystack-dev/openproject/releases/tag/v17.9.8-CE-ubuntu24.04-r2)
 - Image: [`docker.io/readystack/openproject:v17.9.8-CE-ubuntu24.04-r2`](https://hub.docker.com/r/readystack/openproject/tags), manifest digest `sha256:a20cc9adede1a9665cc4afc76c548b938cb098d7f4e7209755e6b08a52e378b9`
 - Product page: https://readystack.dev/products/openproject
+- Source and build recipe: https://readystack.dev/products/openproject/recipe
+- Build trail: https://readystack.dev/products/openproject/trail/v17.9.8-CE-ubuntu24.04-r2
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=openproject
+
+## The image
+
+Two containers from this one image, plus your PostgreSQL: the web server (default command, Puma on port 8080, non-root user app) and the background worker (`./docker/prod/worker`, good_job). Both are required: jobs never run without the worker. A one-time seeder (`./docker/prod/seeder`) prepares an empty database. No PostgreSQL, memcached, Redis, Apache or hocuspocus inside the image.
+
+## Who uses OpenProject and why
+
+Teams and organisations that plan and track projects and want their project data on their own servers.
+
+OpenProject is web-based project management software for tasks, bugs, roadmaps, Gantt-chart scheduling, time tracking, wikis and meeting minutes in a single platform.
+
+A typical use: A public agency runs several projects whose deadlines depend on each other. In OpenProject each project's work is planned on a Gantt chart, team members log the time they spend, meeting minutes sit next to the tasks, and the data stays on the agency's own servers.
+
+From the upstream project's own description: https://github.com/opf/openproject.
+
+## This release
+
+- Docker Scout policy grade at release: **A** (94%), graded 2026-11-25 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
+  - Docker Scout counts 157 packages with copyleft licences (CDDL, GPL, LGPL, MPL), 146 of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
+- Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
+- Runs as a non-root user (`app`).
+- Attestations on the image: an SPDX SBOM and SLSA provenance v1.
+- Rebuilt from this kit with network egress blocked on 2026-11-25; the rebuilt image digest is the published one.
+- Base: Ubuntu 24.04.
+
+The current grade, measured again every day, is on https://readystack.dev/products/openproject.
 
 OpenProject is distributed under its upstream licence (GPL-3.0-only); the kit contains upstream's source under that licence, and each vendored component under its own.
 
@@ -39,3 +67,5 @@ The build trail (`ReadyStack-openproject-v17.9.8-CE-ubuntu24.04-r2.trail.json`, 
 ## This repository
 
 `recipe/` holds the kit's recipe files (Dockerfiles, build scripts, pins) as published at https://readystack.dev/products/openproject/recipe. The complete kit is the release download. Each release is a tag here.
+
+— ReadyStack · https://readystack.dev
