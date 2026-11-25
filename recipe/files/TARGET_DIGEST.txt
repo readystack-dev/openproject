@@ -1,0 +1,8 @@
+image_manifest_digest=sha256:a20cc9adede1a9665cc4afc76c548b938cb098d7f4e7209755e6b08a52e378b9
+config_digest=sha256:2142b0ac4a847ef22803f8779a85fdf7acdadb66d94144f3611f64fc4a3efefd
+tag=readystack/openproject:v17.9.8-CE-ubuntu24.04-r2
+probe_port=8080
+probe_path=/health_check
+probe_timeout=1200
+verify_boot=skip
+verify_boot_reason=this image needs db (not part of this archive); boot it with your own services as the admin handbook describes

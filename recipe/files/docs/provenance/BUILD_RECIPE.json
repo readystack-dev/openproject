@@ -1,0 +1,92 @@
+{
+  "schema": "kitforge.build_recipe.v1",
+  "slug": "openproject",
+  "image": "readystack/openproject:v17.9.8-CE-ubuntu24.04-r2",
+  "build_method": "source-rebuild-ruby",
+  "source": {
+    "repo": "https://github.com/opf/openproject",
+    "ref": "v17.9.8",
+    "commit": "3f94937cd2d24d053167c5fee25ff84934ea8ff2",
+    "source_date_epoch": 1795543189,
+    "source_date_epoch_provenance": "the time release v17.9.8-CE-ubuntu24.04-r2 was cut (2026-11-24T17:59:49Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 3f94937cd2d2, dated 2026-11-19T10:48:26Z (source.commit_epoch).",
+    "_version_note": "Latest GA on 2026-10-20: v17.9.2 (published 2026-10-15, prerelease=false; the GitHub release list's newest).",
+    "ruby": {
+      "version": "4.0.10",
+      "sha256": "b53eef3371fa5d3e3b74340edcd015f06d5d8853968d4e539a5264fce41ed9f1",
+      "gem_updates": [
+        {
+          "name": "json",
+          "version": "2.21.2"
+        }
+      ],
+      "_note": "UPDATE 2026-11-22: 4.0.10 is the newest 4.0 on ruby-lang.org (released 2026-11-18; index.txt sha256 and the release announcement; the tarball downloaded 2026-11-22 hashes to it). It replaces 4.0.9 for GHSA-34m4-m9fh-gqp5, GHSA-7x2q-68qv-6p8x, GHSA-3p8q-wmhx-vm2w (critical), CVE-2026-132825 and GHSA-87fm-7w84-j2px, GHSA-wpqw-5qxg-m68r, GHSA-7whj-cfh7-xgm4 (high): seven Regexp and String case-conversion bugs, some with public PoCs for remote code execution, fixed in 4.0.10, 3.4.13 and 3.3.14 (ruby-lang.org advisory, 2026-11-18). Earlier notes below were written for 4.0.9 and name it as it was then. Gemfile: ruby File.read('.ruby-version') = 4.0.9 exactly at v17.9.4 (v17.9.2: 4.0.6; upstream's docker/prod/Dockerfile moved RUBY_VERSION the same way). sha256 = ruby-lang.org index.txt (ruby-4.0.9.tar.gz, read 2026-10-27). 4.0.6 ships json 2.18.0 as a default gem (GHSA-3m6g-2423-7cp3 high, fixed 2.19.2; grype on ruby:4.0.6-alpine 2026-10-10, the one 10-point finding the disposition measured on upstream's slim image); gem_updates replaces it with the json 2.21.2 OpenProject's Gemfile.lock already uses. Kept for 4.0.9: its default json is still 2.18.0 (ext/json/lib/json/version.rb at ruby v4.0.9) and OpenProject v17.9.4's Gemfile.lock still uses json 2.21.2."
+    },
+    "node_dist": {
+      "version": "24.22.3",
+      "sha256": "061ec3e3062115705b56b51fa9cc330ab50d34b6969387d4e4b1a50c6809acc2",
+      "_note": "Asset build only. package.json engines node ^24.22.1, npm ^11 at v17.9.4 (v17.9.2: ^24.15.0). Upstream's docker/prod/Dockerfile names NODE_VERSION 24.22.1 at the tag; the kit takes nodejs.org's newest 24.x (scripts/node-pin.py), which engines allows. 24.22.2 ships npm 11.19.1, as 24.22.1 did (upstream's Dockerfile installs npm 11.19.0)."
+    },
+    "build_packages": [
+      "libpq-dev"
+    ],
+    "_build_packages_note": "Ubuntu 24.04 names; upstream's preinstall-build.sh installs build-essential libyaml-dev libpq-dev (the renderer supplies build-essential and libyaml-dev). OpenProject locks gems from Git repositories (dentaku, md-to-pdf, omniauth-openid-connect, omniauth-openid_connect-providers, plus test-only ones): Bundler 4 caches each as a checkout in vendor/cache and installs it offline with no git binary (measured 2026-10-10 with dentaku at the locked ref, --network=none, git removed). libclang-dev is not needed: commonmarker, the rb_sys gem, installs as the x86_64-linux platform build.",
+    "asset_env": {
+      "RAILS_ENV": "production",
+      "DATABASE_URL": "nulldb://db",
+      "SECRET_KEY_BASE": "kitforge-asset-build-only-not-a-runtime-secret-0000000000000000000000000000000000000000",
+      "OPENPROJECT_ANGULAR_UGLIFY": "true",
+      "JOBS": "8"
+    },
+    "asset_cmds": [
+      "npm ci --no-audit --no-fund",
+      "bin/rails openproject:plugins:register_frontend assets:precompile"
+    ],
+    "_asset_note": "docker/prod/setup/precompile-assets.sh at the tag: `JOBS=8 npm install` (the root postinstall runs `cd frontend && npm install`), then `bin/rails openproject:plugins:register_frontend assets:precompile` with DATABASE_URL=nulldb://db, so no database is needed. npm ci instead of install keeps the root lockfile authoritative. The secret only satisfies Rails during the build (not one of the insecure defaults config/initializers/02-secret_key_base_check.rb refuses); it is not in the image.",
+    "schema_dump": {
+      "packages": [
+        "postgresql-16"
+      ],
+      "cmds": [
+        "PATH=/usr/lib/postgresql/16/bin:$PATH PGBIN=/usr/lib/postgresql/16/bin APP_PATH=/app ./docker/prod/setup/dump-schema.sh"
+      ],
+      "outputs": [
+        "db/structure.sql",
+        "db/schema_cache.yml"
+      ]
+    },
+    "_schema_dump_note": "v17.9.2's docker/prod/migrate checks for an empty database with to_regclass('schema_migrations') and then runs `rake db:schema:load`, which loads db/structure.sql (config.active_record.schema_format = :sql); db/structure.sql is not in git. Upstream generates it in its app-build stage with docker/prod/setup/dump-schema.sh (commit 608ed45, 'add structure.sql to slim images too'): a throwaway PostgreSQL, `rake db:migrate db:schema:dump db:schema:cache:dump`, then the server is removed. Up to v17.9.1 the empty-database test compared psql's '\\dt' text with 'No relations found.', which psql 16 prints as 'Did not find any relations.', so every first start ran all migrations instead (upstream #81065). This runs upstream's own script in the vendor stage after the asset build, against Ubuntu's postgresql-16, which is installed only there and never vendored: the offline build copies the two files with the rest of the tree and checks they are there. PostgreSQL 16 tools on purpose: upstream's 17.9.2-slim file comes from pg_dump 17 and begins with `SET transaction_timeout = 0;`, so its seeder fails on an empty PostgreSQL 16 database with 'unrecognized configuration parameter \"transaction_timeout\"' (measured 2026-10-20 with openproject/openproject:17.9.2-slim and postgres:16). Measured the same day: two runs of the migrations and the dump on fresh postgres:16 databases gave byte-identical db/structure.sql (430593 bytes, also identical to upstream's) and db/schema_cache.yml, about 35 s each. And with this command inside 17.9.2-slim with PostgreSQL 16 server tools added: two runs byte-identical (structure.sql 430564 bytes, no transaction_timeout), no data directory left, and `./docker/prod/seeder && exec ./docker/prod/web` on an empty postgres:16 and an empty postgres:17 printed 'Initialising database' (the schema load), seeded 257 schema_migrations rows and answered /health_check 200 (88 s and 115 s).",
+    "app_prune": [
+      "spec",
+      "screenshots",
+      "lookbook",
+      "frontend",
+      "node_modules",
+      ".github",
+      "tmp",
+      "log/production.log"
+    ],
+    "app_prune_cmds": [
+      "find public/assets -type f -name '*.map' -delete && rm -rf public/assets/lookbook && if [ -d public/assets/enterprise ]; then rm -rf app/assets/videos/enterprise; fi && find modules -mindepth 2 -maxdepth 2 -type d \\( -name spec -o -name test -o -name tests -o -name doc -o -name docs \\) -prune -exec rm -rf '{}' +",
+      "rm -f config/database.yml && cp config/database.production.yml config/database.yml"
+    ],
+    "_app_prune_note": "Upstream's docker/prod/setup/prune-slim-runtime.sh (spec, screenshots, lookbook, frontend, source maps, lookbook assets, duplicate enterprise videos, module spec/test/doc dirs) plus precompile-assets.sh's node_modules removal and postinstall-common.sh's database.yml and fresh tmp/.",
+    "offline_build_cmds": [
+      "find vendor/bundle -path '*/gems/appsignal-*/ext/install.report' -delete"
+    ],
+    "_offline_build_cmds_note": "appsignal's extconf.rb tries to download its agent (there is no network offline, so its native extension is not built and the gem runs without the AppSignal agent) and always writes ext/install.report with Time.now: the only file that differed between the published image and the bit-for-bit rebuild (chain 552, 2026-10-13). The report is read only by `appsignal diagnose`.",
+    "commit_epoch": 1795085306,
+    "source_date_epoch_basis": "release-cut"
+  },
+  "binaries_from_source": null,
+  "runtime_packages": [
+    "curl",
+    "libpq5",
+    "unrtf",
+    "tesseract-ocr",
+    "poppler-utils",
+    "catdoc",
+    "imagemagick",
+    "libjemalloc2",
+    "postgresql-client-16"
+  ]
+}

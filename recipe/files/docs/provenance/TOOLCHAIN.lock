@@ -1,0 +1,108 @@
+{
+  "apt_refresh": [
+    {
+      "min_version": "0.10.6-2ubuntu0.6",
+      "package": "libssh-4",
+      "reason": "USN-9187-1: libssh-4 0.10.6-2ubuntu0.5 -> 0.10.6-2ubuntu0.6"
+    }
+  ],
+  "build_method": "source-rebuild-ruby",
+  "chain_id": 1228,
+  "dep_bumps": [
+    {
+      "level": "patch",
+      "module": "msgpack",
+      "to": "1.8.7",
+      "why": "CVE-2026-126366 (high): msgpack 1.8.4 -> 1.8.7, the fixed 1.8 release. OpenProject v17.9.8's Gemfile.lock pins msgpack 1.8.4; chain 1123's verdict (2026-11-22, digest sha256:afbbabf646e6) stopped on it, Scout fixable C/H=1 gem:msgpack->1.8.7 (the same floor mastodon and discourse carry since a2a3beb6)"
+    }
+  ],
+  "expected_residuals": [],
+  "images": [
+    {
+      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "ref": "ubuntu:24.04",
+      "role": "base"
+    }
+  ],
+  "mod_replaces": [],
+  "runtime_packages": [
+    "curl",
+    "libpq5",
+    "unrtf",
+    "tesseract-ocr",
+    "poppler-utils",
+    "catdoc",
+    "imagemagick",
+    "libjemalloc2",
+    "postgresql-client-16"
+  ],
+  "schema": "kitforge.toolchain_lock.v1",
+  "slug": "openproject",
+  "source": {
+    "app_prune": [
+      "spec",
+      "screenshots",
+      "lookbook",
+      "frontend",
+      "node_modules",
+      ".github",
+      "tmp",
+      "log/production.log"
+    ],
+    "app_prune_cmds": [
+      "find public/assets -type f -name '*.map' -delete && rm -rf public/assets/lookbook && if [ -d public/assets/enterprise ]; then rm -rf app/assets/videos/enterprise; fi && find modules -mindepth 2 -maxdepth 2 -type d \\( -name spec -o -name test -o -name tests -o -name doc -o -name docs \\) -prune -exec rm -rf '{}' +",
+      "rm -f config/database.yml && cp config/database.production.yml config/database.yml"
+    ],
+    "asset_cmds": [
+      "npm ci --no-audit --no-fund",
+      "bin/rails openproject:plugins:register_frontend assets:precompile"
+    ],
+    "asset_env": {
+      "DATABASE_URL": "nulldb://db",
+      "JOBS": "8",
+      "OPENPROJECT_ANGULAR_UGLIFY": "true",
+      "RAILS_ENV": "production",
+      "SECRET_KEY_BASE": "kitforge-asset-build-only-not-a-runtime-secret-0000000000000000000000000000000000000000"
+    },
+    "build_packages": [
+      "libpq-dev"
+    ],
+    "commit": "3f94937cd2d24d053167c5fee25ff84934ea8ff2",
+    "commit_epoch": 1795085306,
+    "node_dist": {
+      "sha256": "061ec3e3062115705b56b51fa9cc330ab50d34b6969387d4e4b1a50c6809acc2",
+      "version": "24.22.3"
+    },
+    "offline_build_cmds": [
+      "find vendor/bundle -path '*/gems/appsignal-*/ext/install.report' -delete"
+    ],
+    "ref": "v17.9.8",
+    "repo": "https://github.com/opf/openproject",
+    "ruby": {
+      "gem_updates": [
+        {
+          "name": "json",
+          "version": "2.21.2"
+        }
+      ],
+      "sha256": "b53eef3371fa5d3e3b74340edcd015f06d5d8853968d4e539a5264fce41ed9f1",
+      "version": "4.0.10"
+    },
+    "schema_dump": {
+      "cmds": [
+        "PATH=/usr/lib/postgresql/16/bin:$PATH PGBIN=/usr/lib/postgresql/16/bin APP_PATH=/app ./docker/prod/setup/dump-schema.sh"
+      ],
+      "outputs": [
+        "db/structure.sql",
+        "db/schema_cache.yml"
+      ],
+      "packages": [
+        "postgresql-16"
+      ]
+    },
+    "source_date_epoch": 1795543189,
+    "source_date_epoch_basis": "release-cut",
+    "source_date_epoch_provenance": "the time release v17.9.8-CE-ubuntu24.04-r2 was cut (2026-11-24T17:59:49Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 3f94937cd2d2, dated 2026-11-19T10:48:26Z (source.commit_epoch)."
+  },
+  "version": "v17.9.8"
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "kitforge.custody_inputs.v1",
+  "slug": "openproject",
+  "repo": "https://github.com/opf/openproject",
+  "ref": "v17.9.8",
+  "commit": "3f94937cd2d24d053167c5fee25ff84934ea8ff2",
+  "edition": "CE",
+  "ce_audit": {
+    "ce_only": true,
+    "ee_dirs_found": [],
+    "ee_stripped": [],
+    "allowlisted_benign_paths": [
+      "app/assets/images/enterprise",
+      "app/assets/videos/enterprise",
+      "spec/features/admin/enterprise"
+    ],
+    "method": "top-3-level dir scan, .git excluded, precise EE name match, strategy allowlist applied",
+    "note": "EE forks are separate products \u2014 never packaged. CE-only is pillar #1. allowlisted_benign_paths are OSS-repo artifacts named 'enterprise', NOT EE code.",
+    "rechecked_at": "package_archive"
+  }
+}

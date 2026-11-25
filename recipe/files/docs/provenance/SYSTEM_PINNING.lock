@@ -1,0 +1,9 @@
+curl
+libpq5
+unrtf
+tesseract-ocr
+poppler-utils
+catdoc
+imagemagick
+libjemalloc2
+postgresql-client-16

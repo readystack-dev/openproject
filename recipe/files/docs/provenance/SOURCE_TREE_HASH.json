@@ -1,0 +1,9 @@
+{
+  "schema": "kitforge.source_tree_hash.v1",
+  "slug": "openproject",
+  "repo": "https://github.com/opf/openproject",
+  "ref": "v17.9.8",
+  "commit": "3f94937cd2d24d053167c5fee25ff84934ea8ff2",
+  "tree_listing_sha256": "1738d060da84dfcada0b314c465a0547f1a456626c5ba849336d963267f96f25",
+  "file_count": 23585
+}
