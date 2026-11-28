@@ -9,7 +9,7 @@ RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs --mount=type=bind,so
     dpkg --configure -a && bad= && for d in "$@"; do p=$(dpkg-deb -f "$d" Package) v=$(dpkg-deb -f "$d" Version); \
       case "$(dpkg-query -W -f='${Version} ${db:Status-Abbrev}' "$p" 2>/dev/null)" in "$v ii"*) ;; *) bad="$bad $p=$v" ;; esac; done && \
     { [ -z "$bad" ] || { echo "vendored debs not installed at their vendored version:$bad" >&2; false; }; }
-ARG SOURCE_DATE_EPOCH=1795543189
+ARG SOURCE_DATE_EPOCH=1795644295
 ENV SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH}
 COPY vendored/ruby/ /tmp/ruby/
 RUN cd /tmp/ruby && echo 'b53eef3371fa5d3e3b74340edcd015f06d5d8853968d4e539a5264fce41ed9f1  ruby-4.0.10.tar.gz' | sha256sum -c - && \
@@ -44,7 +44,7 @@ RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs \
     { [ -z "$bad" ] || { echo "vendored debs not installed at their vendored version:$bad" >&2; false; }; } && \
     rm -rf /var/lib/apt/lists/* \
            /var/log/dpkg.log /var/log/alternatives.log /var/log/apt /var/cache/ldconfig/aux-cache /var/cache/fontconfig
-ARG SOURCE_DATE_EPOCH=1795543189
+ARG SOURCE_DATE_EPOCH=1795644295
 RUN groupadd -r app && useradd -r -g app -s /bin/sh -d /home/app -m app && \
     : "${SOURCE_DATE_EPOCH:?SOURCE_DATE_EPOCH must be set for a reproducible build}" && \
     sed -ri "s/^([^:]*:[^:]*):[0-9]*:/\1:$((SOURCE_DATE_EPOCH/86400)):/" /etc/shadow && \
@@ -57,14 +57,18 @@ RUN mkdir -p /var/openproject/assets /app/tmp /tmp/op_uploaded_files && chown -R
     ruby --version | grep -qF 'ruby 4.0.10'
 LABEL org.opencontainers.image.title="OpenProject"
 LABEL org.opencontainers.image.description="OpenProject built from source on Ubuntu 24.04 (upstream's slim shape): non-root Puma web; the same image runs the good_job worker; needs PostgreSQL"
-LABEL org.opencontainers.image.version="v17.9.8-CE-ubuntu24.04-r2"
+LABEL org.opencontainers.image.version="v17.9.8-CE-ubuntu24.04-r3"
 LABEL org.opencontainers.image.revision="3f94937cd2d24d053167c5fee25ff84934ea8ff2"
 LABEL org.opencontainers.image.licenses="GPL-3.0-only"
-LABEL org.opencontainers.image.source="https://github.com/opf/openproject"
+LABEL org.opencontainers.image.source="https://github.com/readystack-dev/openproject"
 LABEL org.opencontainers.image.vendor="ReadyStack.dev"
 LABEL readystack.product="openproject"
 LABEL readystack.edition="CE"
 LABEL readystack.build_method="source-rebuild-ruby"
+LABEL readystack.upstream.source="https://github.com/opf/openproject"
+LABEL org.opencontainers.image.url="https://readystack.dev/products/openproject"
+LABEL org.opencontainers.image.documentation="https://github.com/readystack-dev/openproject#readme"
+LABEL org.opencontainers.image.authors="ReadyStack <contact@readystack.dev>"
 HEALTHCHECK --interval=10s --timeout=30s --start-period=120s \
   CMD curl -fsS -o /dev/null http://127.0.0.1:8080/health_check || exit 1
 USER app

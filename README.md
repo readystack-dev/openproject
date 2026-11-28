@@ -6,13 +6,13 @@
 
 # OpenProject: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/openproject:v17.9.8-CE-ubuntu24.04-r2`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/openproject:v17.9.8-CE-ubuntu24.04-r3`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [v17.9.8-CE-ubuntu24.04-r2](https://github.com/readystack-dev/openproject/releases/tag/v17.9.8-CE-ubuntu24.04-r2)
-- Image: [`docker.io/readystack/openproject:v17.9.8-CE-ubuntu24.04-r2`](https://hub.docker.com/r/readystack/openproject/tags), manifest digest `sha256:a20cc9adede1a9665cc4afc76c548b938cb098d7f4e7209755e6b08a52e378b9`
+- Release: [v17.9.8-CE-ubuntu24.04-r3](https://github.com/readystack-dev/openproject/releases/tag/v17.9.8-CE-ubuntu24.04-r3)
+- Image: [`docker.io/readystack/openproject:v17.9.8-CE-ubuntu24.04-r3`](https://hub.docker.com/r/readystack/openproject/tags), manifest digest `sha256:861a93d7bb10e6518bcfae1a6bb84116289d65c3d3093e4bb6a1e7395ac1e4e6`
 - Product page: https://readystack.dev/products/openproject
 - Source and build recipe: https://readystack.dev/products/openproject/recipe
-- Build trail: https://readystack.dev/products/openproject/trail/v17.9.8-CE-ubuntu24.04-r2
+- Build trail: https://readystack.dev/products/openproject/trail/v17.9.8-CE-ubuntu24.04-r3
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=openproject
 
 ## The image
@@ -31,12 +31,12 @@ From the upstream project's own description: https://github.com/opf/openproject.
 
 ## This release
 
-- Docker Scout policy grade at release: **A** (94%), graded 2026-11-25 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
+- Docker Scout policy grade at release: **A** (94%), graded 2026-11-28 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
   - Docker Scout counts 157 packages with copyleft licences (CDDL, GPL, LGPL, MPL), 146 of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
 - Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
 - Runs as a non-root user (`app`).
 - Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-11-25; the rebuilt image digest is the published one.
+- Rebuilt from this kit with network egress blocked on 2026-11-27; the rebuilt image digest is the published one.
 - Base: Ubuntu 24.04.
 
 The current grade, measured again every day, is on https://readystack.dev/products/openproject.
@@ -45,7 +45,7 @@ OpenProject is distributed under its upstream licence (GPL-3.0-only); the kit co
 
 ## Download
 
-From the [v17.9.8-CE-ubuntu24.04-r2 release](https://github.com/readystack-dev/openproject/releases/tag/v17.9.8-CE-ubuntu24.04-r2): `ReadyStack-openproject-v17.9.8-CE-ubuntu24.04-r2.tar.gz` (1012.1 MB), SHA-256 `82567581a31a68607aa2b0ad4452ad3e6c0384b21023896f5d647d430b066c56`.
+From the [v17.9.8-CE-ubuntu24.04-r3 release](https://github.com/readystack-dev/openproject/releases/tag/v17.9.8-CE-ubuntu24.04-r3): `ReadyStack-openproject-v17.9.8-CE-ubuntu24.04-r3.tar.gz` (1012.1 MB), SHA-256 `045cbcbcf47332e65845d0de19e386d7936da355520278178c66dbb94601c09b`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +57,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-openproject-v17.9.8-CE-ubuntu24.04-r2.rebuild.json.sigstore ReadyStack-openproject-v17.9.8-CE-ubuntu24.04-r2.rebuild.json
+  --bundle ReadyStack-openproject-v17.9.8-CE-ubuntu24.04-r3.rebuild.json.sigstore ReadyStack-openproject-v17.9.8-CE-ubuntu24.04-r3.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-openproject-v17.9.8-CE-ubuntu24.04-r2.tar.gz
-cd v17.9.8-CE-ubuntu24.04-r2
+tar -xpzf ReadyStack-openproject-v17.9.8-CE-ubuntu24.04-r3.tar.gz
+cd v17.9.8-CE-ubuntu24.04-r3
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-openproject-v17.9.8-CE-ubuntu24.04-r2.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-openproject-v17.9.8-CE-ubuntu24.04-r3.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 

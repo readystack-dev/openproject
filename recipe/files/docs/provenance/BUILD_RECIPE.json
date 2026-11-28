@@ -1,14 +1,14 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "openproject",
-  "image": "readystack/openproject:v17.9.8-CE-ubuntu24.04-r2",
+  "image": "readystack/openproject:v17.9.8-CE-ubuntu24.04-r3",
   "build_method": "source-rebuild-ruby",
   "source": {
     "repo": "https://github.com/opf/openproject",
     "ref": "v17.9.8",
     "commit": "3f94937cd2d24d053167c5fee25ff84934ea8ff2",
-    "source_date_epoch": 1795543189,
-    "source_date_epoch_provenance": "the time release v17.9.8-CE-ubuntu24.04-r2 was cut (2026-11-24T17:59:49Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 3f94937cd2d2, dated 2026-11-19T10:48:26Z (source.commit_epoch).",
+    "source_date_epoch": 1795644295,
+    "source_date_epoch_provenance": "the time release v17.9.8-CE-ubuntu24.04-r3 was cut (2026-11-25T22:04:55Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 3f94937cd2d2, dated 2026-11-19T10:48:26Z (source.commit_epoch).",
     "_version_note": "Latest GA on 2026-10-20: v17.9.2 (published 2026-10-15, prerelease=false; the GitHub release list's newest).",
     "ruby": {
       "version": "4.0.10",
