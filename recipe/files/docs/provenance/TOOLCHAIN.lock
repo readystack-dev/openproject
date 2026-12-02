@@ -17,13 +17,25 @@
     }
   ],
   "build_method": "source-rebuild-ruby",
-  "chain_id": 1296,
+  "chain_id": 1324,
   "dep_bumps": [
     {
       "level": "patch",
       "module": "msgpack",
       "to": "1.8.7",
       "why": "CVE-2026-126366 (high): msgpack 1.8.4 -> 1.8.7, the fixed 1.8 release. OpenProject v17.9.8's Gemfile.lock pins msgpack 1.8.4; chain 1123's verdict (2026-11-22, digest sha256:afbbabf646e6) stopped on it, Scout fixable C/H=1 gem:msgpack->1.8.7 (the same floor mastodon and discourse carry since a2a3beb6)"
+    },
+    {
+      "level": "minor",
+      "module": "websocket-driver",
+      "to": "0.9.1",
+      "why": "GHSA-5qm2-87xf-x3ff, GHSA-7c6x-34q5-4g2j, GHSA-pf93-24xc-xgxc: websocket-driver 0.8.2 -> 0.9.1"
+    },
+    {
+      "level": "minor",
+      "module": "websocket-extensions",
+      "to": "0.2.0",
+      "why": "GHSA-5qm2-87xf-x3ff: websocket-extensions 0.1.5 -> 0.2.0"
     }
   ],
   "expected_residuals": [],
@@ -80,8 +92,8 @@
     "commit": "3f94937cd2d24d053167c5fee25ff84934ea8ff2",
     "commit_epoch": 1795085306,
     "node_dist": {
-      "sha256": "061ec3e3062115705b56b51fa9cc330ab50d34b6969387d4e4b1a50c6809acc2",
-      "version": "24.22.3"
+      "sha256": "87245483164e626bcc267117435d5642609c53df37a26cc51d9545cc9956b49a",
+      "version": "24.23.0"
     },
     "offline_build_cmds": [
       "find vendor/bundle -path '*/gems/appsignal-*/ext/install.report' -delete"
@@ -110,9 +122,9 @@
         "postgresql-16"
       ]
     },
-    "source_date_epoch": 1795644295,
+    "source_date_epoch": 1796162362,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v17.9.8-CE-ubuntu24.04-r3 was cut (2026-11-25T22:04:55Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 3f94937cd2d2, dated 2026-11-19T10:48:26Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release v17.9.8-CE-ubuntu24.04-r4 was cut (2026-12-01T21:59:22Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 3f94937cd2d2, dated 2026-11-19T10:48:26Z (source.commit_epoch)."
   },
   "version": "v17.9.8"
 }
