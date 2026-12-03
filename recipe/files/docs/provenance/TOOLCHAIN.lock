@@ -17,7 +17,7 @@
     }
   ],
   "build_method": "source-rebuild-ruby",
-  "chain_id": 1324,
+  "chain_id": 1392,
   "dep_bumps": [
     {
       "level": "patch",
@@ -41,7 +41,7 @@
   "expected_residuals": [],
   "images": [
     {
-      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
       "ref": "ubuntu:24.04",
       "role": "base"
     }
@@ -122,9 +122,9 @@
         "postgresql-16"
       ]
     },
-    "source_date_epoch": 1796162362,
+    "source_date_epoch": 1796194229,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v17.9.8-CE-ubuntu24.04-r4 was cut (2026-12-01T21:59:22Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 3f94937cd2d2, dated 2026-11-19T10:48:26Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release v17.9.8-CE-ubuntu24.04-r5 was cut (2026-12-02T06:50:29Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 3f94937cd2d2, dated 2026-11-19T10:48:26Z (source.commit_epoch)."
   },
   "version": "v17.9.8"
 }
