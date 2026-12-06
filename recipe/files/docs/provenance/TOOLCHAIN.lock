@@ -14,10 +14,15 @@
       "min_version": "2.6.1-2ubuntu0.7",
       "package": "libexpat1",
       "reason": "USN-9196-1: libexpat1 2.6.1-2ubuntu0.6 -> 2.6.1-2ubuntu0.7"
+    },
+    {
+      "min_version": "4.5.1+git230720-4ubuntu2.7",
+      "package": "libtiff6",
+      "reason": "CVE-2026-18495, CVE-2026-36849: libtiff6 4.5.1+git230720-4ubuntu2.6 -> 4.5.1+git230720-4ubuntu2.7"
     }
   ],
   "build_method": "source-rebuild-ruby",
-  "chain_id": 1392,
+  "chain_id": 1487,
   "dep_bumps": [
     {
       "level": "patch",
@@ -28,8 +33,8 @@
     {
       "level": "minor",
       "module": "websocket-driver",
-      "to": "0.9.1",
-      "why": "GHSA-5qm2-87xf-x3ff, GHSA-7c6x-34q5-4g2j, GHSA-pf93-24xc-xgxc: websocket-driver 0.8.2 -> 0.9.1"
+      "to": "0.9.2",
+      "why": "GHSA-q3c8-h5pg-2836, GHSA-xr87-hm5c-qpwp: websocket-driver 0.9.1 -> 0.9.2 (was 0.9.1)"
     },
     {
       "level": "minor",
@@ -122,9 +127,9 @@
         "postgresql-16"
       ]
     },
-    "source_date_epoch": 1796194229,
+    "source_date_epoch": 1796464857,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v17.9.8-CE-ubuntu24.04-r5 was cut (2026-12-02T06:50:29Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 3f94937cd2d2, dated 2026-11-19T10:48:26Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release v17.9.8-CE-ubuntu24.04-r6 was cut (2026-12-05T10:00:57Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 3f94937cd2d2, dated 2026-11-19T10:48:26Z (source.commit_epoch)."
   },
   "version": "v17.9.8"
 }
