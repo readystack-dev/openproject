@@ -1,14 +1,14 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "openproject",
-  "image": "readystack/openproject:v17.9.8-CE-ubuntu24.04-r6",
+  "image": "readystack/openproject:v17.9.8-CE-ubuntu24.04-r7",
   "build_method": "source-rebuild-ruby",
   "source": {
     "repo": "https://github.com/opf/openproject",
     "ref": "v17.9.8",
     "commit": "3f94937cd2d24d053167c5fee25ff84934ea8ff2",
-    "source_date_epoch": 1796464857,
-    "source_date_epoch_provenance": "the time release v17.9.8-CE-ubuntu24.04-r6 was cut (2026-12-05T10:00:57Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 3f94937cd2d2, dated 2026-11-19T10:48:26Z (source.commit_epoch).",
+    "source_date_epoch": 1796819408,
+    "source_date_epoch_provenance": "the time release v17.9.8-CE-ubuntu24.04-r7 was cut (2026-12-09T12:30:08Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 3f94937cd2d2, dated 2026-11-19T10:48:26Z (source.commit_epoch).",
     "_version_note": "Latest GA on 2026-10-20: v17.9.2 (published 2026-10-15, prerelease=false; the GitHub release list's newest).",
     "ruby": {
       "version": "4.0.10",
@@ -22,8 +22,8 @@
       "_note": "UPDATE 2026-11-22: 4.0.10 is the newest 4.0 on ruby-lang.org (released 2026-11-18; index.txt sha256 and the release announcement; the tarball downloaded 2026-11-22 hashes to it). It replaces 4.0.9 for GHSA-34m4-m9fh-gqp5, GHSA-7x2q-68qv-6p8x, GHSA-3p8q-wmhx-vm2w (critical), CVE-2026-132825 and GHSA-87fm-7w84-j2px, GHSA-wpqw-5qxg-m68r, GHSA-7whj-cfh7-xgm4 (high): seven Regexp and String case-conversion bugs, some with public PoCs for remote code execution, fixed in 4.0.10, 3.4.13 and 3.3.14 (ruby-lang.org advisory, 2026-11-18). Earlier notes below were written for 4.0.9 and name it as it was then. Gemfile: ruby File.read('.ruby-version') = 4.0.9 exactly at v17.9.4 (v17.9.2: 4.0.6; upstream's docker/prod/Dockerfile moved RUBY_VERSION the same way). sha256 = ruby-lang.org index.txt (ruby-4.0.9.tar.gz, read 2026-10-27). 4.0.6 ships json 2.18.0 as a default gem (GHSA-3m6g-2423-7cp3 high, fixed 2.19.2; grype on ruby:4.0.6-alpine 2026-10-10, the one 10-point finding the disposition measured on upstream's slim image); gem_updates replaces it with the json 2.21.2 OpenProject's Gemfile.lock already uses. Kept for 4.0.9: its default json is still 2.18.0 (ext/json/lib/json/version.rb at ruby v4.0.9) and OpenProject v17.9.4's Gemfile.lock still uses json 2.21.2."
     },
     "node_dist": {
-      "version": "24.23.0",
-      "sha256": "87245483164e626bcc267117435d5642609c53df37a26cc51d9545cc9956b49a",
+      "version": "24.24.0",
+      "sha256": "dde10a3a9dc4b3a942ecd0aef322dd9ed3ad869eebe7988cfba8101efd6ea937",
       "_note": "Asset build only. package.json engines node ^24.22.1, npm ^11 at v17.9.4 (v17.9.2: ^24.15.0). Upstream's docker/prod/Dockerfile names NODE_VERSION 24.22.1 at the tag; the kit takes nodejs.org's newest 24.x (scripts/node-pin.py), which engines allows. 24.22.2 ships npm 11.19.1, as 24.22.1 did (upstream's Dockerfile installs npm 11.19.0)."
     },
     "build_packages": [
