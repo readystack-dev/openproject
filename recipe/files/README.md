@@ -1,6 +1,6 @@
-# Build kit for `readystack/openproject:v17.9.8-CE-ubuntu24.04-r7`
+# Build kit for `readystack/openproject:v17.9.8-CE-ubuntu24.04-r8`
 
-This archive rebuilds the linux/amd64 image `readystack/openproject:v17.9.8-CE-ubuntu24.04-r7` from its own contents, with the network off, and checks the result against the image digest ReadyStack published, `sha256:d4ad1038dc5de5af22a8432a8ab822511c8fe10ea4c12406b9320daa87ac26d9` (also in `TARGET_DIGEST.txt`). It holds everything the build needs, not the image itself.
+This archive rebuilds the linux/amd64 image `readystack/openproject:v17.9.8-CE-ubuntu24.04-r8` from its own contents, with the network off, and checks the result against the image digest ReadyStack published, `sha256:c790ef3d65c1998de8ae618fe074d23952ca896f582d306242b93313c5444827` (also in `TARGET_DIGEST.txt`). It holds everything the build needs, not the image itself.
 
 Every release of this kit, its recipe and its defect issues are published at https://github.com/readystack-dev/openproject; the product page is https://readystack.dev/products/openproject.
 
@@ -9,8 +9,8 @@ Every release of this kit, its recipe and its defect issues are published at htt
 You need linux/amd64 Docker with `buildx` 0.30 or later, `jq` and `tar` (docs/REBUILD.md lists the rest, if any, and the hardware ReadyStack used).
 
 ```
-tar -xpzf ReadyStack-openproject-v17.9.8-CE-ubuntu24.04-r7.tar.gz    # -p keeps each file's mode
-cd v17.9.8-CE-ubuntu24.04-r7
+tar -xpzf ReadyStack-openproject-v17.9.8-CE-ubuntu24.04-r8.tar.gz    # -p keeps each file's mode
+cd v17.9.8-CE-ubuntu24.04-r8
 ./BUILD_OFFLINE.sh            # builds with the network off, from this archive alone
 ./VERIFY_OFFLINE.sh           # compares the rebuilt digest with the published one, then checks the image
 ```
@@ -25,8 +25,8 @@ ReadyStack signs this archive's `rebuild.json` with its release key once the fin
 
 ```
 curl -fsSLo ../cosign.pub https://readystack.dev/keys/cosign.pub
-curl -fsSLo ../ReadyStack-openproject-v17.9.8-CE-ubuntu24.04-r7.rebuild.json.sigstore https://readystack.dev/api/kit/openproject/v17.9.8-CE-ubuntu24.04-r7/files/ReadyStack-openproject-v17.9.8-CE-ubuntu24.04-r7.rebuild.json.sigstore
-python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-openproject-v17.9.8-CE-ubuntu24.04-r7.rebuild.json.sigstore
+curl -fsSLo ../ReadyStack-openproject-v17.9.8-CE-ubuntu24.04-r8.rebuild.json.sigstore https://readystack.dev/api/kit/openproject/v17.9.8-CE-ubuntu24.04-r8/files/ReadyStack-openproject-v17.9.8-CE-ubuntu24.04-r8.rebuild.json.sigstore
+python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-openproject-v17.9.8-CE-ubuntu24.04-r8.rebuild.json.sigstore
 ```
 
 `validate` needs Python 3 and cosign. Without building anything it checks the signature over `rebuild.json`, every file's checksum, the tree hash over every file's path, mode and content, each base image layout's digest and the builder archive. `verify`, with the same arguments, also rebuilds with the builder's network egress blocked and exits 0 only when the rebuilt digest is the published one (docs/REBUILD.md).
