@@ -49,10 +49,15 @@
       "min_version": "1.17.6-1ubuntu4.11",
       "package": "libheif1",
       "reason": "UBUNTU-CVE-2026-142502: libheif1 1.17.6-1ubuntu4.10 -> 1.17.6-1ubuntu4.11"
+    },
+    {
+      "min_version": "14.2.0-4ubuntu2~24.04.2",
+      "package": "gcc-14-base",
+      "reason": "CVE-2026-102010, UBUNTU-CVE-2026-102010: gcc-14-base 14.2.0-4ubuntu2~24.04.1 -> 14.2.0-4ubuntu2~24.04.2"
     }
   ],
   "build_method": "source-rebuild-ruby",
-  "chain_id": 1581,
+  "chain_id": 1620,
   "dep_bumps": [
     {
       "level": "patch",
@@ -157,9 +162,9 @@
         "postgresql-16"
       ]
     },
-    "source_date_epoch": 1796882491,
+    "source_date_epoch": 1797121326,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v17.9.8-CE-ubuntu24.04-r8 was cut (2026-12-10T06:01:31Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 3f94937cd2d2, dated 2026-11-19T10:48:26Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release v17.9.8-CE-ubuntu24.04-r9 was cut (2026-12-13T00:22:06Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 3f94937cd2d2, dated 2026-11-19T10:48:26Z (source.commit_epoch)."
   },
   "version": "v17.9.8"
 }
