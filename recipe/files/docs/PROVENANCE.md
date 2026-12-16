@@ -1,4 +1,4 @@
-# Provenance — OpenProject (`v17.9.8-CE-ubuntu24.04-r9`)
+# Provenance — OpenProject (`v17.9.8-CE-ubuntu24.04-r10`)
 
 Every item below is copied from a record in this archive; the record is named in brackets.
 
@@ -13,24 +13,24 @@ Every item below is copied from a record in this archive; the record is named in
 
 - Method: `source-rebuild-ruby`; base image `ubuntu:24.04`
 - Compiled with `--network=none` from vendored source, dependencies and base images; BuildKit pinned to `moby/buildkit:v0.31.2` (shipped in `toolchain/`).
-- SOURCE_DATE_EPOCH: `1797121326` [`SOURCE_DATE_EPOCH.txt`]
+- SOURCE_DATE_EPOCH: `1797444144` [`SOURCE_DATE_EPOCH.txt`]
 - Frozen inputs: [`docs/provenance/FREEZE_MANIFEST.json`], build recipe: [`docs/provenance/BUILD_RECIPE.json`].
 
 ## Output
 
-- Published image: `readystack/openproject:v17.9.8-CE-ubuntu24.04-r9` — index digest `sha256:52f48cb1dad105a51b4a898b1ef91636d23f9095dae2d958ae8b2b88dac7c135` [`docs/provenance/LOCKED_DIGEST.txt`]
-- linux/amd64 image digest `sha256:76e54ee32cfd474ccbb2471d58594b4f8c51dff28a1d26f033631f9d928328a7` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
+- Published image: `readystack/openproject:v17.9.8-CE-ubuntu24.04-r10` — index digest `sha256:eac437311e1d4120f36361f962b785d8b3b695adf37c58d516bf1836b14752e0` [`docs/provenance/LOCKED_DIGEST.txt`]
+- linux/amd64 image digest `sha256:c3ea9f9b103f32cd02094b85114936b7fc37f9310570e5760b06366c95be2f12` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
 
 ## Attestations and signature
 
 - SBOM + SLSA provenance attached to the image: attached: an SPDX SBOM and SLSA v1 provenance [`docs/provenance/SCOUT_VERDICT.json`]
-- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/openproject:v17.9.8-CE-ubuntu24.04-r9`
+- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/openproject:v17.9.8-CE-ubuntu24.04-r10`
 
 ## Pinned inputs, and why
 
-- 29 pinned inputs, each with where it came from, why this one, how it was checked and when it was decided: `docs/PINS.md` [`docs/provenance/PINS.json`] (upstream source 2, base and build images 1, image digests 1, language runtimes and toolchains 2, dependency versions readystack sets 15, pins in the kit's dockerfiles 4, readystack's build engine 1, dependencies upstream chose 2, services the release checks run beside 1).
+- 37 pinned inputs, each with where it came from, why this one, how it was checked and when it was decided: `docs/PINS.md` [`docs/provenance/PINS.json`] (upstream source 2, base and build images 1, image digests 1, language runtimes and toolchains 2, dependency versions readystack sets 23, pins in the kit's dockerfiles 4, readystack's build engine 1, dependencies upstream chose 2, services the release checks run beside 1).
 
 ## Build trail
 
-- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-openproject-v17.9.8-CE-ubuntu24.04-r9.trail.json`, published beside this archive and signed with the release key (`ReadyStack-openproject-v17.9.8-CE-ubuntu24.04-r9.trail.json.sigstore`), and readable at https://readystack.dev/products/openproject/trail/v17.9.8-CE-ubuntu24.04-r9.
+- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-openproject-v17.9.8-CE-ubuntu24.04-r10.trail.json`, published beside this archive and signed with the release key (`ReadyStack-openproject-v17.9.8-CE-ubuntu24.04-r10.trail.json.sigstore`), and readable at https://readystack.dev/products/openproject/trail/v17.9.8-CE-ubuntu24.04-r10.
 

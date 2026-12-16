@@ -54,10 +54,50 @@
       "min_version": "14.2.0-4ubuntu2~24.04.2",
       "package": "gcc-14-base",
       "reason": "CVE-2026-102010, UBUNTU-CVE-2026-102010: gcc-14-base 14.2.0-4ubuntu2~24.04.1 -> 14.2.0-4ubuntu2~24.04.2"
+    },
+    {
+      "min_version": "5.38.2-3.2ubuntu0.8",
+      "package": "libperl5.38t64",
+      "reason": "USN-9806-1: libperl5.38t64 5.38.2-3.2ubuntu0.7 -> 5.38.2-3.2ubuntu0.8"
+    },
+    {
+      "min_version": "5.38.2-3.2ubuntu0.8",
+      "package": "perl",
+      "reason": "USN-9806-1: perl 5.38.2-3.2ubuntu0.7 -> 5.38.2-3.2ubuntu0.8"
+    },
+    {
+      "min_version": "5.38.2-3.2ubuntu0.8",
+      "package": "perl-base",
+      "reason": "USN-9806-1: perl-base 5.38.2-3.2ubuntu0.7 -> 5.38.2-3.2ubuntu0.8"
+    },
+    {
+      "min_version": "5.38.2-3.2ubuntu0.8",
+      "package": "perl-modules-5.38",
+      "reason": "USN-9806-1: perl-modules-5.38 5.38.2-3.2ubuntu0.7 -> 5.38.2-3.2ubuntu0.8"
+    },
+    {
+      "min_version": "1.52.1+ds-1ubuntu0.24.04.1",
+      "package": "libpango-1.0-0",
+      "reason": "CVE-2026-147322, CVE-2026-147323: libpango-1.0-0 1.52.1+ds-1build1 -> 1.52.1+ds-1ubuntu0.24.04.1"
+    },
+    {
+      "min_version": "1.52.1+ds-1ubuntu0.24.04.1",
+      "package": "libpangocairo-1.0-0",
+      "reason": "CVE-2026-147322, CVE-2026-147323: libpangocairo-1.0-0 1.52.1+ds-1build1 -> 1.52.1+ds-1ubuntu0.24.04.1"
+    },
+    {
+      "min_version": "1.52.1+ds-1ubuntu0.24.04.1",
+      "package": "libpangoft2-1.0-0",
+      "reason": "CVE-2026-147322, CVE-2026-147323: libpangoft2-1.0-0 1.52.1+ds-1build1 -> 1.52.1+ds-1ubuntu0.24.04.1"
+    },
+    {
+      "min_version": "3.7.2-2ubuntu0.10",
+      "package": "libarchive13t64",
+      "reason": "CVE-2026-17591: libarchive13t64 3.7.2-2ubuntu0.9 -> 3.7.2-2ubuntu0.10"
     }
   ],
   "build_method": "source-rebuild-ruby",
-  "chain_id": 1620,
+  "chain_id": 1661,
   "dep_bumps": [
     {
       "level": "patch",
@@ -81,7 +121,7 @@
   "expected_residuals": [],
   "images": [
     {
-      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
+      "digest": "sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb",
       "ref": "ubuntu:24.04",
       "role": "base"
     }
@@ -162,9 +202,9 @@
         "postgresql-16"
       ]
     },
-    "source_date_epoch": 1797121326,
+    "source_date_epoch": 1797444144,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v17.9.8-CE-ubuntu24.04-r9 was cut (2026-12-13T00:22:06Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 3f94937cd2d2, dated 2026-11-19T10:48:26Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release v17.9.8-CE-ubuntu24.04-r10 was cut (2026-12-16T18:02:24Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 3f94937cd2d2, dated 2026-11-19T10:48:26Z (source.commit_epoch)."
   },
   "version": "v17.9.8"
 }
