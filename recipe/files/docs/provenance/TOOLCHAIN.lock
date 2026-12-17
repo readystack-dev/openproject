@@ -94,10 +94,20 @@
       "min_version": "3.7.2-2ubuntu0.10",
       "package": "libarchive13t64",
       "reason": "CVE-2026-17591: libarchive13t64 3.7.2-2ubuntu0.9 -> 3.7.2-2ubuntu0.10"
+    },
+    {
+      "min_version": "1:4.13+dfsg1-4ubuntu3.4",
+      "package": "login",
+      "reason": "USN-9867-1: login 1:4.13+dfsg1-4ubuntu3.2 -> 1:4.13+dfsg1-4ubuntu3.4"
+    },
+    {
+      "min_version": "1:4.13+dfsg1-4ubuntu3.4",
+      "package": "passwd",
+      "reason": "USN-9867-1: passwd 1:4.13+dfsg1-4ubuntu3.2 -> 1:4.13+dfsg1-4ubuntu3.4"
     }
   ],
   "build_method": "source-rebuild-ruby",
-  "chain_id": 1661,
+  "chain_id": 1680,
   "dep_bumps": [
     {
       "level": "patch",
@@ -202,9 +212,9 @@
         "postgresql-16"
       ]
     },
-    "source_date_epoch": 1797444144,
+    "source_date_epoch": 1797530542,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v17.9.8-CE-ubuntu24.04-r10 was cut (2026-12-16T18:02:24Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 3f94937cd2d2, dated 2026-11-19T10:48:26Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release v17.9.8-CE-ubuntu24.04-r11 was cut (2026-12-17T18:02:22Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 3f94937cd2d2, dated 2026-11-19T10:48:26Z (source.commit_epoch)."
   },
   "version": "v17.9.8"
 }

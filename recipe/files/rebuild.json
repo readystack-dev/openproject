@@ -16,16 +16,16 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1797444144,
-    "tree_hash": "sha256:a85ea7abbfa1e5005b62daef8d4197b6dd9e88cdc07989d819f5efef5bd77f20"
+    "source_date_epoch": 1797530542,
+    "tree_hash": "sha256:7d9bf510c9d88ffcd6bb5bd79993c1ea4c87bcdae260ac81aa1fd356db508e77"
   },
   "probe": {
     "skip": "this image needs db (not part of this archive); boot it with your own services as the admin handbook describes"
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:6590ace38db4dc265570695b72719f905ca9bf23a1b370d76b3292b144bdcf11",
-    "image_manifest_digest": "sha256:c3ea9f9b103f32cd02094b85114936b7fc37f9310570e5760b06366c95be2f12",
-    "name": "docker.io/readystack/openproject:v17.9.8-CE-ubuntu24.04-r10"
+    "config_digest": "sha256:efe8cb6f48b048c4c21fe61443b0d1a0f118ec9570ef514861fa9bcb60512061",
+    "image_manifest_digest": "sha256:932bbdbd703ffdbc6260654705ebc5521c5a7f413772dc1b3b02ad708eb309be",
+    "name": "docker.io/readystack/openproject:v17.9.8-CE-ubuntu24.04-r11"
   }
 }
