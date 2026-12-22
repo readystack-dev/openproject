@@ -119,10 +119,30 @@
       "min_version": "8.5.0-2ubuntu10.17",
       "package": "libcurl4t64",
       "reason": "UBUNTU-CVE-2026-8926: libcurl4t64 8.5.0-2ubuntu10.16 -> 8.5.0-2ubuntu10.17"
+    },
+    {
+      "min_version": "1.20.1-6ubuntu2.13",
+      "package": "libgssapi-krb5-2",
+      "reason": "USN-9887-1: libgssapi-krb5-2 1.20.1-6ubuntu2.12 -> 1.20.1-6ubuntu2.13"
+    },
+    {
+      "min_version": "1.20.1-6ubuntu2.13",
+      "package": "libk5crypto3",
+      "reason": "USN-9887-1: libk5crypto3 1.20.1-6ubuntu2.12 -> 1.20.1-6ubuntu2.13"
+    },
+    {
+      "min_version": "1.20.1-6ubuntu2.13",
+      "package": "libkrb5-3",
+      "reason": "USN-9887-1: libkrb5-3 1.20.1-6ubuntu2.12 -> 1.20.1-6ubuntu2.13"
+    },
+    {
+      "min_version": "1.20.1-6ubuntu2.13",
+      "package": "libkrb5support0",
+      "reason": "USN-9887-1: libkrb5support0 1.20.1-6ubuntu2.12 -> 1.20.1-6ubuntu2.13"
     }
   ],
   "build_method": "source-rebuild-ruby",
-  "chain_id": 1706,
+  "chain_id": 1722,
   "dep_bumps": [
     {
       "level": "patch",
@@ -227,9 +247,9 @@
         "postgresql-16"
       ]
     },
-    "source_date_epoch": 1797617085,
+    "source_date_epoch": 1797919627,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v17.9.8-CE-ubuntu24.04-r12 was cut (2026-12-18T18:04:45Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 3f94937cd2d2, dated 2026-11-19T10:48:26Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release v17.9.8-CE-ubuntu24.04-r13 was cut (2026-12-22T06:07:07Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 3f94937cd2d2, dated 2026-11-19T10:48:26Z (source.commit_epoch)."
   },
   "version": "v17.9.8"
 }
