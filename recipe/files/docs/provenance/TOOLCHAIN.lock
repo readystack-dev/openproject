@@ -11,9 +11,9 @@
       "reason": "USN-9194-1: libxrender1 1:0.9.10-1.1build1 -> 1:0.9.10-1.1ubuntu0.1"
     },
     {
-      "min_version": "2.6.1-2ubuntu0.9",
+      "min_version": "2.6.1-2ubuntu0.10",
       "package": "libexpat1",
-      "reason": "CVE-2026-139881, CVE-2026-141595, CVE-2026-141596, UBUNTU-CVE-2026-139881 \u2026: libexpat1 2.6.1-2ubuntu0.8 -> 2.6.1-2ubuntu0.9"
+      "reason": "CVE-2026-154165, UBUNTU-CVE-2026-154165: libexpat1 2.6.1-2ubuntu0.9 -> 2.6.1-2ubuntu0.10"
     },
     {
       "min_version": "4.5.1+git230720-4ubuntu2.7",
@@ -21,14 +21,14 @@
       "reason": "CVE-2026-18495, CVE-2026-36849: libtiff6 4.5.1+git230720-4ubuntu2.6 -> 4.5.1+git230720-4ubuntu2.7"
     },
     {
-      "min_version": "2.39-0ubuntu8.13",
+      "min_version": "2.39-0ubuntu8.14",
       "package": "libc6",
-      "reason": "CVE-2026-136270: libc6 2.39-0ubuntu8.12 -> 2.39-0ubuntu8.13"
+      "reason": "UBUNTU-CVE-2026-146837: libc6 2.39-0ubuntu8.13 -> 2.39-0ubuntu8.14"
     },
     {
-      "min_version": "2.39-0ubuntu8.13",
+      "min_version": "2.39-0ubuntu8.14",
       "package": "libc-bin",
-      "reason": "UBUNTU-CVE-2026-100290, UBUNTU-CVE-2026-115819, UBUNTU-CVE-2026-121758, UBUNTU-CVE-2026-124024 \u2026: libc-bin 2.39-0ubuntu8.12 -> 2.39-0ubuntu8.13"
+      "reason": "UBUNTU-CVE-2026-146837: libc-bin 2.39-0ubuntu8.13 -> 2.39-0ubuntu8.14"
     },
     {
       "min_version": "74.2-1ubuntu3.3",
@@ -41,14 +41,14 @@
       "reason": "CVE-2026-116303, CVE-2026-116304, CVE-2026-116306, CVE-2026-116307 \u2026: libpq5 16.15-0ubuntu0.24.04.1 -> 16.16-0ubuntu0.24.04.1"
     },
     {
-      "min_version": "1.17.6-1ubuntu4.11",
+      "min_version": "1.17.6-1ubuntu4.12",
       "package": "libheif-plugin-aomdec",
-      "reason": "UBUNTU-CVE-2026-142502: libheif-plugin-aomdec 1.17.6-1ubuntu4.10 -> 1.17.6-1ubuntu4.11"
+      "reason": "USN-9916-1: libheif-plugin-aomdec 1.17.6-1ubuntu4.11 -> 1.17.6-1ubuntu4.12"
     },
     {
-      "min_version": "1.17.6-1ubuntu4.11",
+      "min_version": "1.17.6-1ubuntu4.12",
       "package": "libheif1",
-      "reason": "UBUNTU-CVE-2026-142502: libheif1 1.17.6-1ubuntu4.10 -> 1.17.6-1ubuntu4.11"
+      "reason": "USN-9916-1: libheif1 1.17.6-1ubuntu4.11 -> 1.17.6-1ubuntu4.12"
     },
     {
       "min_version": "14.2.0-4ubuntu2~24.04.2",
@@ -142,7 +142,7 @@
     }
   ],
   "build_method": "source-rebuild-ruby",
-  "chain_id": 1722,
+  "chain_id": 1754,
   "dep_bumps": [
     {
       "level": "patch",
@@ -247,9 +247,9 @@
         "postgresql-16"
       ]
     },
-    "source_date_epoch": 1797919627,
+    "source_date_epoch": 1798106771,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v17.9.8-CE-ubuntu24.04-r13 was cut (2026-12-22T06:07:07Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 3f94937cd2d2, dated 2026-11-19T10:48:26Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release v17.9.8-CE-ubuntu24.04-r14 was cut (2026-12-24T10:06:11Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 3f94937cd2d2, dated 2026-11-19T10:48:26Z (source.commit_epoch)."
   },
   "version": "v17.9.8"
 }
