@@ -106,19 +106,19 @@
       "reason": "USN-9867-1: passwd 1:4.13+dfsg1-4ubuntu3.2 -> 1:4.13+dfsg1-4ubuntu3.4"
     },
     {
-      "min_version": "8.5.0-2ubuntu10.17",
+      "min_version": "8.5.0-2ubuntu10.18",
       "package": "curl",
-      "reason": "UBUNTU-CVE-2026-8926: curl 8.5.0-2ubuntu10.16 -> 8.5.0-2ubuntu10.17"
+      "reason": "UBUNTU-CVE-2026-8286: curl 8.5.0-2ubuntu10.17 -> 8.5.0-2ubuntu10.18"
     },
     {
-      "min_version": "8.5.0-2ubuntu10.17",
+      "min_version": "8.5.0-2ubuntu10.18",
       "package": "libcurl3t64-gnutls",
-      "reason": "UBUNTU-CVE-2026-8926: libcurl3t64-gnutls 8.5.0-2ubuntu10.16 -> 8.5.0-2ubuntu10.17"
+      "reason": "UBUNTU-CVE-2026-8286: libcurl3t64-gnutls 8.5.0-2ubuntu10.17 -> 8.5.0-2ubuntu10.18"
     },
     {
-      "min_version": "8.5.0-2ubuntu10.17",
+      "min_version": "8.5.0-2ubuntu10.18",
       "package": "libcurl4t64",
-      "reason": "UBUNTU-CVE-2026-8926: libcurl4t64 8.5.0-2ubuntu10.16 -> 8.5.0-2ubuntu10.17"
+      "reason": "UBUNTU-CVE-2026-8286: libcurl4t64 8.5.0-2ubuntu10.17 -> 8.5.0-2ubuntu10.18"
     },
     {
       "min_version": "1.20.1-6ubuntu2.13",
@@ -142,7 +142,7 @@
     }
   ],
   "build_method": "source-rebuild-ruby",
-  "chain_id": 1754,
+  "chain_id": 1814,
   "dep_bumps": [
     {
       "level": "patch",
@@ -247,9 +247,9 @@
         "postgresql-16"
       ]
     },
-    "source_date_epoch": 1798106771,
+    "source_date_epoch": 1798567474,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v17.9.8-CE-ubuntu24.04-r14 was cut (2026-12-24T10:06:11Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 3f94937cd2d2, dated 2026-11-19T10:48:26Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release v17.9.8-CE-ubuntu24.04-r15 was cut (2026-12-29T18:04:34Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 3f94937cd2d2, dated 2026-11-19T10:48:26Z (source.commit_epoch)."
   },
   "version": "v17.9.8"
 }
